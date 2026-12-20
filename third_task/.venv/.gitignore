@@ -1,0 +1,14 @@
+# Created by venv; see https://docs.python.org/3/library/venv.html
+
+third_task/.venv/
+.venv/
+venv/
+
+__pycache__/
+*.py[cod]
+
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
