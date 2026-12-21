@@ -8,10 +8,13 @@ def calculate_salary_stats(file_path):
                 line = line.strip()
                 if not line:
                     continue
-                else: 
-                    user_data = line.split(",")
-                    total_salary += float(user_data[1])
-                    person += 1
+                else:
+                    try: 
+                        user_data = line.split(",")
+                        total_salary += float(user_data[1])
+                        person += 1
+                    except (ValueError, IndexError):
+                        print("Файл має некоректні дані.")
             if person >= 1:
                 average_salary = total_salary / person
             else:
@@ -20,9 +23,6 @@ def calculate_salary_stats(file_path):
         print("Файл не знайдено. Перевірте шлях і назву файлу.")
     except UnicodeDecodeError:
         print("Помилка кодування файлу.")
-    except (ValueError, IndexError):
-        total_salary = 0
-        print("Файл має некоректні дані.")
     return total_salary, average_salary
 
 

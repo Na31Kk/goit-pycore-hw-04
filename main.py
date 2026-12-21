@@ -1,11 +1,11 @@
 from parser import parse_input
-from handlers import add_contact, change_contact, contact_info
+import handlers
 
 def main():
     contacts ={}
     print("Welcome to the assistant bot!")
     while True:
-        user_input = input("Enter a command: ").strip().lower()
+        user_input = input("Enter a command: ").strip()
         command, *args = parse_input(user_input)
 
         if command == "hello":
@@ -16,13 +16,16 @@ def main():
             break
 
         elif command == "add":
-            print(add_contact(args, contacts))
+            print(handlers.add_contact(args, contacts))
 
         elif command == "change":
-            print(change_contact(args, contacts))
+            print(handlers.change_contact(args, contacts))
 
         elif command == "phone":
-            print(contact_info(args, contacts))
+            print(handlers.contact_info(args, contacts))
+
+        elif command == "all":
+            print(handlers.all_contacts(contacts))
 
         else:
             print("Invalid command.")

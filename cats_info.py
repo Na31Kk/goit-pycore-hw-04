@@ -7,13 +7,17 @@ def get_cats_info(path):
                 if not line:
                     continue
                 else:
-                    parts = line.split(",")
-                    cat = {
-                        "id" : parts[0],
-                        "name" : parts[1],
-                        "age" : parts[2]
-                    }
-                    cats_info.append(cat)
+                    try:
+                        parts = line.split(",")
+                        cat = {
+                            "id" : parts[0],
+                            "name" : parts[1],
+                            "age" : parts[2]
+                        }
+                        cats_info.append(cat)
+                    except (ValueError, IndexError):
+                            print("Файл має некоректні дані.")
+                            return []
         return cats_info
     except FileNotFoundError:
         print("Файл не знайдено. Перевірте шлях і назву файлу.")
@@ -21,9 +25,5 @@ def get_cats_info(path):
     except UnicodeDecodeError:
         print("Помилка кодування файлу.")
         return []
-    except (ValueError, IndexError):
-        print("Файл має некоректні дані.")
-        return []
-
 cats_info = get_cats_info("cats.txt")
 print(cats_info)
